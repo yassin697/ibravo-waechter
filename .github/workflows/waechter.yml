@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Probe-Alarm aufs Handy schicken? (ja/nein)'
+        default: 'nein'
 permissions:
   contents: read
   issues: write
@@ -20,4 +24,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NTFY_THEMA: ${{ secrets.NTFY_THEMA }}
           IONOS_API_KEY: ${{ secrets.IONOS_API_KEY }}
+          WAECHTER_PROBE: ${{ github.event.inputs.probe }}
         run: python3 waechter.py

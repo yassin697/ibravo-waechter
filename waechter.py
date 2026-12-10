@@ -93,6 +93,9 @@ def offene_issues():
 
 
 def main():
+    if os.environ.get('WAECHTER_PROBE') == 'ja':
+        melde_ntfy('🔔 Probe-Alarm vom Ibravo-Wächter', 'Wenn du das liest, kommen Meldungen auf dein Handy an. Alles in Ordnung.', prio='high')
+        print('Probe-Alarm gesendet' if os.environ.get('NTFY_THEMA') else 'Probe-Alarm: NTFY_THEMA fehlt')
     seiten = json.load(open(os.path.join(HIER, 'seiten.json'), encoding='utf-8'))['seiten']
     jetzt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime('%d.%m.%Y %H:%M')
     offen = offene_issues()
