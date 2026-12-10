@@ -1,0 +1,13 @@
+{
+  "hinweis": "Jede Website in der Betreuung steht hier. Neuer Kunde = neuer Eintrag beim Live-Gang. Nur öffentliche Adressen, keine Kundendaten.",
+  "seiten": [
+    {"name": "ibravo-ai.de", "url": "https://ibravo-ai.de/", "enthaelt": "Ibravo", "ipv6": false, "reparatur_ipv6": true},
+    {"name": "www.ibravo-ai.de", "url": "https://www.ibravo-ai.de/", "enthaelt": "Ibravo", "ipv6": false, "reparatur_ipv6": true},
+    {"name": "Kundenbereich", "url": "https://ibravo-ai.de/kundenbereich.html", "enthaelt": "Kundenbereich"},
+    {"name": "Verwaltung D2D", "url": "https://ibravo-ai.de/d2d/verwaltung.html", "enthaelt": "Verwaltung"},
+    {"name": "Ibravo-Datenbank", "url": "https://ibravo-ai.de/intern/api.php?a=stand", "enthaelt": "\"ok\":true"},
+    {"name": "Koffey Website", "url": "https://koffeyberlin.com/", "status": 401, "enthaelt": "KOFFEY", "ipv6": false, "reparatur_ipv6": true, "hinweis": "Vorschau mit Passwort: 401 ist richtig, bis die Seite live geht"},
+    {"name": "www.koffeyberlin.com", "url": "https://www.koffeyberlin.com/", "status": 401, "enthaelt": "KOFFEY", "ipv6": false, "reparatur_ipv6": true},
+    {"name": "Koffey Kasse", "url": "https://koffeyberlin.com/kasse/", "status": 401, "enthaelt": "KOFFEY"}
+  ]
+}

@@ -1,0 +1,23 @@
+name: Wächter
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: waechter
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alle Seiten prüfen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NTFY_THEMA: ${{ secrets.NTFY_THEMA }}
+          IONOS_API_KEY: ${{ secrets.IONOS_API_KEY }}
+        run: python3 waechter.py
