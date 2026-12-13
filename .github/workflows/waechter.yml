@@ -1,4 +1,7 @@
 name: Wächter
+# GitHub startet geplante Läufe nur unregelmäßig (oft nur stündlich, manchmal seltener).
+# Darum prüft jeder Lauf bis zu 5 Stunden lang jede Minute. Ein neuer Lauf wartet
+# in der Warteschlange (concurrency) und übernimmt direkt, wenn der alte endet.
 on:
   schedule:
     - cron: '*/5 * * * *'
@@ -8,21 +11,26 @@ on:
         description: 'Probe-Alarm aufs Handy schicken? (ja/nein)'
         default: 'nein'
 permissions:
-  contents: read
+  contents: write
   issues: write
 concurrency:
-  group: waechter
+  group: waechter-${{ github.event_name }}
   cancel-in-progress: false
 jobs:
   pruefen:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 320
     steps:
       - uses: actions/checkout@v4
-      - name: Alle Seiten prüfen
+      - name: Git vorbereiten
+        run: |
+          git config user.name "Ibravo-Wächter"
+          git config user.email "waechter@users.noreply.github.com"
+      - name: Jede Minute alle Seiten prüfen
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NTFY_THEMA: ${{ secrets.NTFY_THEMA }}
           IONOS_API_KEY: ${{ secrets.IONOS_API_KEY }}
           WAECHTER_PROBE: ${{ github.event.inputs.probe }}
+          LAUFZEIT_MIN: ${{ github.event_name == 'workflow_dispatch' && '2' || '300' }}
         run: python3 waechter.py

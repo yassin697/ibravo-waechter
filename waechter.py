@@ -1,16 +1,43 @@
-"""Ibravo-Wächter: prüft alle Seiten aus seiten.json und meldet Fehler (und Entwarnung).
+"""Ibravo-Wächter: prüft alle Seiten aus seiten.json jede Minute und meldet echte Störungen.
 
-Läuft alle 5 Minuten als GitHub Action. Keine fremden Bibliotheken.
-- Prüfungen je Seite: HTTP-Status, erwarteter Text, Ladezeit, SSL-Zertifikat (Tage bis Ablauf), DNS (AAAA ohne Freigabe).
-- Bei Fehler: zweiter Versuch nach 20 Sekunden (keine Fehlalarme), dann Meldung.
-- Meldungen: GitHub-Issue (Mail + GitHub-App) und Push über ntfy (Geheimnis NTFY_THEMA).
+Läuft als GitHub Action. GitHub startet geplante Läufe nur unregelmäßig (oft nur stündlich),
+darum bleibt jeder Lauf mehrere Stunden aktiv und prüft in einer Schleife jede Minute.
+Der nächste Lauf wartet in der Warteschlange und übernimmt direkt danach.
+
+- Je Prüfung: HTTP-Status, erwarteter Text, Ladezeit. Einmal je Lauf: SSL-Zertifikat, DNS (AAAA ohne Freigabe).
+- Alarm erst, wenn eine Seite STOERUNG_MINUTEN Prüfungen in Folge gestört ist (keine Fehlalarme bei einzelnen Hängern).
+- Entwarnung, wenn sie ENTWARNUNG_PRUEFUNGEN Prüfungen in Folge wieder in Ordnung ist, mit der echten Dauer.
+- Jede Messung landet in messwerte/JJJJ-MM-TT.csv (wird alle 30 Minuten ins Repo geschrieben).
+- Einmal am Tag (ab 21 Uhr) eine Tagesübersicht als leise Push-Nachricht.
+- Meldungen: GitHub-Issue (Label ausfall) und Push über ntfy (Geheimnis NTFY_THEMA).
 - Bekannte Fehler: Reparaturen in reparaturen.py (nur mit Freigabe in seiten.json).
 """
-import datetime, json, os, socket, ssl, sys, time, urllib.error, urllib.parse, urllib.request
+import concurrent.futures, csv, datetime, json, os, socket, ssl, subprocess, sys, time
+import urllib.error, urllib.parse, urllib.request
+from zoneinfo import ZoneInfo
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-UA = {'User-Agent': 'Ibravo-Waechter/1 (+https://ibravo-ai.de)'}
+MESS = os.path.join(HIER, 'messwerte')
+UA = {'User-Agent': 'Ibravo-Waechter/2 (+https://ibravo-ai.de)'}
+BERLIN = ZoneInfo('Europe/Berlin')
 
+LAUFZEIT_MIN = float(os.environ.get('LAUFZEIT_MIN', '0'))   # 0 = nur eine Runde
+TAKT_SEK = 60
+STOERUNG_MINUTEN = 3          # so viele gestörte Prüfungen in Folge = Alarm
+ENTWARNUNG_PRUEFUNGEN = 2     # so viele gute Prüfungen in Folge = Entwarnung
+SPEICHERN_ALLE_MIN = 30
+BERICHT_AB_STUNDE = 21
+
+
+def jetzt():
+    return datetime.datetime.now(BERLIN)
+
+
+def uhr(t):
+    return t.strftime('%d.%m.%Y %H:%M')
+
+
+# ---------- Prüfungen ----------
 
 def zertifikat_tage(host):
     ctx = ssl.create_default_context()
@@ -30,9 +57,8 @@ def dns(name, typ):
 
 
 def pruefe(seite):
-    fehler = []
+    """Eine Prüfung. Gibt (fehlerliste, sekunden) zurück."""
     url = seite['url']
-    host = urllib.parse.urlparse(url).hostname
     t0 = time.time()
     try:
         r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25)
@@ -40,20 +66,28 @@ def pruefe(seite):
     except urllib.error.HTTPError as e:
         code, inhalt = e.code, e.read(20000).decode('utf-8', 'replace')
     except Exception as e:
-        return ['nicht erreichbar: %s' % (str(e)[:160])]
+        return ['nicht erreichbar: %s' % (str(e)[:160])], time.time() - t0
     dauer = time.time() - t0
+    fehler = []
     if code != seite.get('status', 200):
         fehler.append('Status %s statt %s' % (code, seite.get('status', 200)))
     if seite.get('enthaelt') and seite['enthaelt'] not in inhalt:
         fehler.append('erwarteter Text fehlt: „%s“' % seite['enthaelt'])
     if dauer > seite.get('max_sekunden', 10):
         fehler.append('zu langsam: %.1f s' % dauer)
+    return fehler, dauer
+
+
+def pruefe_einmalig(seite):
+    """Zertifikat und DNS: einmal je Lauf. Fehler hier sind dauerhaft, nicht nur ein Hänger."""
+    fehler = []
+    host = urllib.parse.urlparse(seite['url']).hostname
     try:
         tage = zertifikat_tage(host)
         if tage < seite.get('zertifikat_min_tage', 14):
             fehler.append('SSL-Zertifikat läuft in %d Tagen ab' % tage)
-    except Exception as e:
-        fehler.append('SSL-Fehler: %s' % str(e)[:160])
+    except Exception:
+        pass  # Erreichbarkeit prüft die Minutenprüfung
     if seite.get('ipv6') is False:
         v6 = dns(host, 'AAAA')
         if v6:
@@ -61,12 +95,16 @@ def pruefe(seite):
     return fehler
 
 
+# ---------- Meldungen ----------
+
 def melde_ntfy(titel, text, prio='high'):
     thema = os.environ.get('NTFY_THEMA')
     if not thema:
+        print('(kein NTFY_THEMA)', titel)
         return
+    tags = {'high': 'rotating_light', 'default': 'white_check_mark', 'low': 'bar_chart'}.get(prio, '')
     req = urllib.request.Request('https://ntfy.sh/' + thema, data=text.encode('utf-8'),
-                                 headers={'Title': titel.encode('utf-8'), 'Priority': prio, 'Tags': 'rotating_light' if prio == 'high' else 'white_check_mark'})
+                                 headers={'Title': titel.encode('utf-8'), 'Priority': prio, 'Tags': tags})
     try:
         urllib.request.urlopen(req, timeout=15)
     except Exception as e:
@@ -92,46 +130,162 @@ def offene_issues():
     return {i['title']: i['number'] for i in r}
 
 
+# ---------- Messwerte ----------
+
+def messwert(t, name, fehler, dauer):
+    os.makedirs(MESS, exist_ok=True)
+    datei = os.path.join(MESS, t.strftime('%Y-%m-%d') + '.csv')
+    neu = not os.path.exists(datei)
+    with open(datei, 'a', newline='', encoding='utf-8') as f:
+        w = csv.writer(f)
+        if neu:
+            w.writerow(['zeit', 'seite', 'ergebnis', 'sekunden', 'hinweis'])
+        if not fehler:
+            erg = 'ok'
+        elif all(x.startswith('zu langsam') for x in fehler):
+            erg = 'langsam'
+        else:
+            erg = 'fehler'
+        w.writerow([t.strftime('%H:%M:%S'), name, erg, '%.2f' % dauer, '; '.join(fehler)])
+
+
+def speichern(nachricht):
+    """Messwerte ins Repo schreiben (hält den Wächter auch bei GitHub aktiv)."""
+    if not os.environ.get('GITHUB_ACTIONS'):
+        return
+    try:
+        subprocess.run(['git', 'add', 'messwerte'], cwd=HIER, check=True)
+        if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=HIER).returncode == 0:
+            return
+        subprocess.run(['git', 'commit', '-q', '-m', nachricht], cwd=HIER, check=True)
+        for _ in range(3):
+            subprocess.run(['git', 'pull', '-q', '--rebase', '-X', 'theirs'], cwd=HIER)
+            if subprocess.run(['git', 'push', '-q'], cwd=HIER).returncode == 0:
+                return
+            time.sleep(5)
+    except Exception as e:
+        print('Speichern fehlgeschlagen:', e)
+
+
+def tagesbericht(t):
+    tag = t.strftime('%Y-%m-%d')
+    merker = os.path.join(MESS, 'berichte.txt')
+    schon = open(merker, encoding='utf-8').read().split() if os.path.exists(merker) else []
+    datei = os.path.join(MESS, tag + '.csv')
+    if t.hour < BERICHT_AB_STUNDE or tag in schon or not os.path.exists(datei):
+        return
+    je = {}
+    for z in csv.DictReader(open(datei, encoding='utf-8')):
+        d = je.setdefault(z['seite'], {'n': 0, 'ok': 0, 'langsam': 0, 'fehler': 0, 'zeiten': []})
+        d['n'] += 1
+        d[z['ergebnis']] += 1
+        d['zeiten'].append(float(z['sekunden']))
+    zeilen = []
+    for name, d in je.items():
+        zs = sorted(d['zeiten'])
+        median = zs[len(zs) // 2]
+        zeilen.append('%s: %d Prüfungen, %.1f %% ok, %d langsam, %d Fehler, meist %.1f s, max %.0f s'
+                      % (name, d['n'], 100.0 * d['ok'] / d['n'], d['langsam'], d['fehler'], median, zs[-1]))
+    melde_ntfy('📊 Wächter-Tagesbericht ' + t.strftime('%d.%m.'), '\n'.join(zeilen), prio='low')
+    with open(merker, 'a', encoding='utf-8') as f:
+        f.write(tag + '\n')
+
+
+# ---------- Ablauf ----------
+
 def main():
-    if os.environ.get('WAECHTER_PROBE') == 'ja':
-        melde_ntfy('🔔 Probe-Alarm vom Ibravo-Wächter', 'Wenn du das liest, kommen Meldungen auf dein Handy an. Alles in Ordnung.', prio='high')
-        print('Probe-Alarm gesendet' if os.environ.get('NTFY_THEMA') else 'Probe-Alarm: NTFY_THEMA fehlt')
     seiten = json.load(open(os.path.join(HIER, 'seiten.json'), encoding='utf-8'))['seiten']
-    jetzt = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime('%d.%m.%Y %H:%M')
-    offen = offene_issues()
     try:
         import reparaturen
     except Exception:
         reparaturen = None
-    gesamt_fehler = 0
+
+    if os.environ.get('WAECHTER_PROBE') == 'ja':
+        melde_ntfy('🔔 Probe-Alarm', 'Der Wächter funktioniert. Zeit: ' + uhr(jetzt()), prio='default')
+
+    offen = offene_issues()
+    # Zustand je Seite: Folge gestörter/guter Prüfungen und Beginn der Störung
+    zustand = {s['name']: {'schlecht': 0, 'gut': 0, 'seit': None, 'fehler': [],
+                           'gemeldet': ('Ausfall: ' + s['name']) in offen} for s in seiten}
+
+    # Einmalige Prüfungen (Zertifikat, DNS) – sofort melden, mit Reparaturversuch
     for s in seiten:
-        name = s['name']
-        titel = 'Ausfall: ' + name
-        f = pruefe(s)
-        if f:
-            time.sleep(20)
-            f = pruefe(s)  # zweiter Versuch gegen Fehlalarme
-        repariert = []
-        if f and reparaturen:
-            repariert = reparaturen.versuche(s, f) or []
-            if repariert:
-                time.sleep(10)
-                f = pruefe(s)
-        print(('FEHLER ' if f else 'ok     ') + name + (' – ' + '; '.join(f) if f else ''))
-        if f:
-            gesamt_fehler += 1
-            text = '%s (%s)\n%s\nZeit: %s%s' % (name, s['url'], '\n'.join('• ' + x for x in f), jetzt,
+        f = pruefe_einmalig(s)
+        repariert = reparaturen.versuche(s, f) if (f and reparaturen) else []
+        if repariert:
+            time.sleep(10)
+            f = pruefe_einmalig(s)
+        titel = 'Problem: ' + s['name']
+        if f and titel not in offen:
+            text = '%s (%s)\n%s\nZeit: %s%s' % (s['name'], s['url'], '\n'.join('• ' + x for x in f), uhr(jetzt()),
                                                  ('\nAutomatisch versucht: ' + ', '.join(repariert)) if repariert else '')
-            if titel not in offen:
-                github('POST', 'issues', {'title': titel, 'body': text, 'labels': ['ausfall']})
-                melde_ntfy('🔴 ' + titel, text)
-        elif titel in offen:
-            nr = offen[titel]
-            text = 'Wieder in Ordnung seit %s.%s' % (jetzt, (' Automatisch repariert: ' + ', '.join(repariert)) if repariert else '')
-            github('POST', 'issues/%d/comments' % nr, {'body': text})
-            github('PATCH', 'issues/%d' % nr, {'state': 'closed'})
-            melde_ntfy('✅ Wieder da: ' + name, text, prio='default')
-    print('Seiten: %d, mit Fehler: %d' % (len(seiten), gesamt_fehler))
+            github('POST', 'issues', {'title': titel, 'body': text, 'labels': ['ausfall']})
+            melde_ntfy('🟠 ' + titel, text)
+        elif not f and titel in offen:
+            github('POST', 'issues/%d/comments' % offen[titel], {'body': 'Behoben seit %s.' % uhr(jetzt())})
+            github('PATCH', 'issues/%d' % offen[titel], {'state': 'closed'})
+            melde_ntfy('✅ Behoben: ' + s['name'], 'Behoben seit %s.' % uhr(jetzt()), prio='default')
+
+    ende = time.time() + LAUFZEIT_MIN * 60
+    zuletzt_gespeichert = time.time()
+    runde = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(seiten)) as pool:
+        while True:
+            start = time.time()
+            t = jetzt()
+            ergebnisse = list(pool.map(pruefe, seiten))
+            runde += 1
+            for s, (f, dauer) in zip(seiten, ergebnisse):
+                name, z = s['name'], zustand[s['name']]
+                titel = 'Ausfall: ' + name
+                messwert(t, name, f, dauer)
+                if f:
+                    z['schlecht'] += 1
+                    z['gut'] = 0
+                    z['seit'] = z['seit'] or t
+                    z['fehler'] = f
+                    if z['schlecht'] >= STOERUNG_MINUTEN and not z['gemeldet']:
+                        text = '%s (%s)\n%s\nGestört seit %s (%d Prüfungen in Folge, je 1 Minute Abstand)' % (
+                            name, s['url'], '\n'.join('• ' + x for x in f), z['seit'].strftime('%H:%M'), z['schlecht'])
+                        nr = (github('POST', 'issues', {'title': titel, 'body': text, 'labels': ['ausfall']}) or {}).get('number')
+                        if nr:
+                            offen[titel] = nr
+                        melde_ntfy('🔴 ' + titel, text)
+                        z['gemeldet'] = True
+                else:
+                    z['gut'] += 1
+                    if z['gut'] >= ENTWARNUNG_PRUEFUNGEN:
+                        if z['gemeldet']:
+                            dauer_txt = ''
+                            if z['seit']:
+                                minuten = int((t - z['seit']).total_seconds() // 60)
+                                dauer_txt = ' Dauer der Störung: etwa %d Minuten (von %s bis %s).' % (
+                                    minuten, z['seit'].strftime('%H:%M'), t.strftime('%H:%M'))
+                            text = 'Wieder in Ordnung seit %s.%s' % (uhr(t), dauer_txt)
+                            if titel not in offen:
+                                offen.update(offene_issues())
+                            if titel in offen:
+                                github('POST', 'issues/%d/comments' % offen[titel], {'body': text})
+                                github('PATCH', 'issues/%d' % offen[titel], {'state': 'closed'})
+                                offen.pop(titel, None)
+                            melde_ntfy('✅ Wieder da: ' + name, text, prio='default')
+                            z['gemeldet'] = False
+                        z['schlecht'], z['seit'] = 0, None
+            schlecht = [s['name'] for s, (f, _) in zip(seiten, ergebnisse) if f]
+            print('%s Runde %d: %s' % (t.strftime('%H:%M:%S'), runde,
+                                       'alle ok' if not schlecht else 'gestört: ' + ', '.join(schlecht)), flush=True)
+
+            if time.time() - zuletzt_gespeichert > SPEICHERN_ALLE_MIN * 60:
+                tagesbericht(jetzt())
+                speichern('Messwerte ' + uhr(jetzt()))
+                zuletzt_gespeichert = time.time()
+            if time.time() + TAKT_SEK > ende:
+                break
+            time.sleep(max(0, TAKT_SEK - (time.time() - start)))
+
+    tagesbericht(jetzt())
+    speichern('Messwerte ' + uhr(jetzt()))
+    print('Fertig nach %d Runden.' % runde)
 
 
 if __name__ == '__main__':
