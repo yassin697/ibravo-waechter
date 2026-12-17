@@ -6119,3 +6119,251 @@ zeit,seite,ergebnis,sekunden,hinweis
 13:58:06,Koffey Website,ok,3.62,
 13:58:06,www.koffeyberlin.com,langsam,14.96,zu langsam: 15.0 s
 13:58:06,Koffey Kasse,ok,1.37,
+13:59:06,ibravo-ai.de,ok,0.91,
+13:59:06,www.ibravo-ai.de,ok,1.72,
+13:59:06,Kundenbereich,ok,3.02,
+13:59:06,Verwaltung D2D,ok,0.91,
+13:59:06,Ibravo-Datenbank,ok,0.52,
+13:59:06,Koffey Website,ok,1.84,
+13:59:06,www.koffeyberlin.com,ok,1.03,
+13:59:06,Koffey Kasse,ok,2.13,
+14:00:06,ibravo-ai.de,fehler,25.27,nicht erreichbar: The read operation timed out
+14:00:06,www.ibravo-ai.de,fehler,25.32,nicht erreichbar: The read operation timed out
+14:00:06,Kundenbereich,fehler,25.27,nicht erreichbar: The read operation timed out
+14:00:06,Verwaltung D2D,fehler,25.28,nicht erreichbar: The read operation timed out
+14:00:06,Ibravo-Datenbank,fehler,25.27,nicht erreichbar: The read operation timed out
+14:00:06,Koffey Website,fehler,25.37,nicht erreichbar: The read operation timed out
+14:00:06,www.koffeyberlin.com,fehler,25.27,nicht erreichbar: The read operation timed out
+14:00:06,Koffey Kasse,fehler,25.35,nicht erreichbar: The read operation timed out
+14:01:06,ibravo-ai.de,langsam,21.13,zu langsam: 21.1 s
+14:01:06,www.ibravo-ai.de,langsam,21.02,zu langsam: 21.0 s
+14:01:06,Kundenbereich,langsam,18.26,zu langsam: 18.3 s
+14:01:06,Verwaltung D2D,langsam,18.62,zu langsam: 18.6 s
+14:01:06,Ibravo-Datenbank,langsam,18.25,zu langsam: 18.3 s
+14:01:06,Koffey Website,langsam,18.18,zu langsam: 18.2 s
+14:01:06,www.koffeyberlin.com,langsam,20.70,zu langsam: 20.7 s
+14:01:06,Koffey Kasse,langsam,18.36,zu langsam: 18.4 s
+14:02:06,ibravo-ai.de,ok,7.48,
+14:02:06,www.ibravo-ai.de,ok,5.81,
+14:02:06,Kundenbereich,langsam,15.73,zu langsam: 15.7 s
+14:02:06,Verwaltung D2D,ok,4.80,
+14:02:06,Ibravo-Datenbank,ok,2.30,
+14:02:06,Koffey Website,ok,2.30,
+14:02:06,www.koffeyberlin.com,ok,7.88,
+14:02:06,Koffey Kasse,langsam,15.81,zu langsam: 15.8 s
+14:03:06,ibravo-ai.de,ok,0.77,
+14:03:06,www.ibravo-ai.de,ok,1.41,
+14:03:06,Kundenbereich,ok,0.50,
+14:03:06,Verwaltung D2D,ok,1.05,
+14:03:06,Ibravo-Datenbank,ok,0.40,
+14:03:06,Koffey Website,ok,0.55,
+14:03:06,www.koffeyberlin.com,ok,1.59,
+14:03:06,Koffey Kasse,ok,0.55,
+14:04:06,ibravo-ai.de,ok,1.08,
+14:04:06,www.ibravo-ai.de,ok,7.79,
+14:04:06,Kundenbereich,ok,0.53,
+14:04:06,Verwaltung D2D,langsam,16.57,zu langsam: 16.6 s
+14:04:06,Ibravo-Datenbank,ok,0.46,
+14:04:06,Koffey Website,ok,0.86,
+14:04:06,www.koffeyberlin.com,ok,0.97,
+14:04:06,Koffey Kasse,ok,0.54,
+14:05:06,ibravo-ai.de,ok,0.79,
+14:05:06,www.ibravo-ai.de,ok,1.52,
+14:05:06,Kundenbereich,ok,0.51,
+14:05:06,Verwaltung D2D,ok,0.80,
+14:05:06,Ibravo-Datenbank,ok,7.42,
+14:05:06,Koffey Website,ok,0.53,
+14:05:06,www.koffeyberlin.com,ok,3.16,
+14:05:06,Koffey Kasse,ok,0.54,
+14:06:06,ibravo-ai.de,ok,1.14,
+14:06:06,www.ibravo-ai.de,ok,1.32,
+14:06:06,Kundenbereich,ok,0.55,
+14:06:06,Verwaltung D2D,ok,0.87,
+14:06:06,Ibravo-Datenbank,ok,1.20,
+14:06:06,Koffey Website,ok,0.73,
+14:06:06,www.koffeyberlin.com,ok,1.12,
+14:06:06,Koffey Kasse,ok,1.41,
+14:07:06,ibravo-ai.de,ok,0.88,
+14:07:06,www.ibravo-ai.de,ok,1.35,
+14:07:06,Kundenbereich,ok,0.61,
+14:07:06,Verwaltung D2D,ok,0.94,
+14:07:06,Ibravo-Datenbank,ok,0.51,
+14:07:06,Koffey Website,ok,0.55,
+14:07:06,www.koffeyberlin.com,ok,1.02,
+14:07:06,Koffey Kasse,ok,0.53,
+14:08:06,ibravo-ai.de,ok,0.87,
+14:08:06,www.ibravo-ai.de,ok,1.25,
+14:08:06,Kundenbereich,ok,0.65,
+14:08:06,Verwaltung D2D,ok,0.95,
+14:08:06,Ibravo-Datenbank,ok,0.53,
+14:08:06,Koffey Website,ok,0.54,
+14:08:06,www.koffeyberlin.com,ok,0.96,
+14:08:06,Koffey Kasse,ok,0.54,
+14:09:06,ibravo-ai.de,ok,0.77,
+14:09:06,www.ibravo-ai.de,ok,1.28,
+14:09:06,Kundenbereich,ok,0.57,
+14:09:06,Verwaltung D2D,ok,0.84,
+14:09:06,Ibravo-Datenbank,ok,0.44,
+14:09:06,Koffey Website,ok,0.54,
+14:09:06,www.koffeyberlin.com,ok,0.94,
+14:09:06,Koffey Kasse,ok,0.55,
+14:10:06,ibravo-ai.de,ok,1.11,
+14:10:06,www.ibravo-ai.de,ok,1.43,
+14:10:06,Kundenbereich,ok,0.87,
+14:10:06,Verwaltung D2D,ok,1.20,
+14:10:06,Ibravo-Datenbank,ok,0.75,
+14:10:06,Koffey Website,ok,0.82,
+14:10:06,www.koffeyberlin.com,ok,1.30,
+14:10:06,Koffey Kasse,ok,0.82,
+14:11:06,ibravo-ai.de,fehler,25.44,nicht erreichbar: The read operation timed out
+14:11:06,www.ibravo-ai.de,fehler,25.32,nicht erreichbar: The read operation timed out
+14:11:06,Kundenbereich,fehler,25.42,nicht erreichbar: The read operation timed out
+14:11:06,Verwaltung D2D,fehler,25.44,nicht erreichbar: The read operation timed out
+14:11:06,Ibravo-Datenbank,fehler,25.44,nicht erreichbar: The read operation timed out
+14:11:06,Koffey Website,fehler,25.32,nicht erreichbar: The read operation timed out
+14:11:06,www.koffeyberlin.com,fehler,25.36,nicht erreichbar: The read operation timed out
+14:11:06,Koffey Kasse,fehler,25.32,nicht erreichbar: The read operation timed out
+14:12:06,ibravo-ai.de,fehler,25.46,nicht erreichbar: The read operation timed out
+14:12:06,www.ibravo-ai.de,fehler,25.41,nicht erreichbar: The read operation timed out
+14:12:06,Kundenbereich,fehler,25.44,nicht erreichbar: The read operation timed out
+14:12:06,Verwaltung D2D,fehler,25.44,nicht erreichbar: The read operation timed out
+14:12:06,Ibravo-Datenbank,fehler,25.44,nicht erreichbar: The read operation timed out
+14:12:06,Koffey Website,fehler,25.35,nicht erreichbar: The read operation timed out
+14:12:06,www.koffeyberlin.com,fehler,25.36,nicht erreichbar: The read operation timed out
+14:12:06,Koffey Kasse,fehler,25.32,nicht erreichbar: The read operation timed out
+14:13:06,ibravo-ai.de,fehler,25.40,nicht erreichbar: The read operation timed out
+14:13:06,www.ibravo-ai.de,fehler,25.42,nicht erreichbar: The read operation timed out
+14:13:06,Kundenbereich,fehler,25.42,nicht erreichbar: The read operation timed out
+14:13:06,Verwaltung D2D,fehler,25.42,nicht erreichbar: The read operation timed out
+14:13:06,Ibravo-Datenbank,fehler,25.42,nicht erreichbar: The read operation timed out
+14:13:06,Koffey Website,fehler,25.33,nicht erreichbar: The read operation timed out
+14:13:06,www.koffeyberlin.com,fehler,25.26,nicht erreichbar: The read operation timed out
+14:13:06,Koffey Kasse,fehler,25.33,nicht erreichbar: The read operation timed out
+14:14:06,ibravo-ai.de,langsam,24.76,zu langsam: 24.8 s
+14:14:06,www.ibravo-ai.de,langsam,24.91,zu langsam: 24.9 s
+14:14:06,Kundenbereich,langsam,24.23,zu langsam: 24.2 s
+14:14:06,Verwaltung D2D,langsam,24.60,zu langsam: 24.6 s
+14:14:06,Ibravo-Datenbank,fehler,25.32,nicht erreichbar: The read operation timed out
+14:14:06,Koffey Website,fehler,25.31,nicht erreichbar: The read operation timed out
+14:14:06,www.koffeyberlin.com,fehler,25.33,nicht erreichbar: The read operation timed out
+14:14:06,Koffey Kasse,fehler,25.30,nicht erreichbar: The read operation timed out
+14:15:06,ibravo-ai.de,ok,0.96,
+14:15:06,www.ibravo-ai.de,ok,1.25,
+14:15:06,Kundenbereich,ok,7.79,
+14:15:06,Verwaltung D2D,ok,1.08,
+14:15:06,Ibravo-Datenbank,ok,1.27,
+14:15:06,Koffey Website,fehler,25.35,nicht erreichbar: The read operation timed out
+14:15:06,www.koffeyberlin.com,fehler,25.31,nicht erreichbar: The read operation timed out
+14:15:06,Koffey Kasse,fehler,25.34,nicht erreichbar: The read operation timed out
+14:16:06,ibravo-ai.de,ok,0.76,
+14:16:06,www.ibravo-ai.de,ok,1.44,
+14:16:06,Kundenbereich,ok,0.56,
+14:16:06,Verwaltung D2D,ok,1.45,
+14:16:06,Ibravo-Datenbank,ok,0.43,
+14:16:06,Koffey Website,fehler,25.36,nicht erreichbar: The read operation timed out
+14:16:06,www.koffeyberlin.com,fehler,25.35,nicht erreichbar: The read operation timed out
+14:16:06,Koffey Kasse,fehler,25.34,nicht erreichbar: The read operation timed out
+14:17:06,ibravo-ai.de,ok,1.18,
+14:17:06,www.ibravo-ai.de,fehler,26.34,nicht erreichbar: The read operation timed out
+14:17:06,Kundenbereich,ok,3.52,
+14:17:06,Verwaltung D2D,ok,0.94,
+14:17:06,Ibravo-Datenbank,ok,0.53,
+14:17:06,Koffey Website,fehler,25.35,nicht erreichbar: The read operation timed out
+14:17:06,www.koffeyberlin.com,fehler,25.35,nicht erreichbar: The read operation timed out
+14:17:06,Koffey Kasse,fehler,25.35,nicht erreichbar: The read operation timed out
+14:18:06,ibravo-ai.de,langsam,11.43,zu langsam: 11.4 s
+14:18:06,www.ibravo-ai.de,langsam,10.19,zu langsam: 10.2 s
+14:18:06,Kundenbereich,ok,9.32,
+14:18:06,Verwaltung D2D,langsam,11.47,zu langsam: 11.5 s
+14:18:06,Ibravo-Datenbank,langsam,10.56,zu langsam: 10.6 s
+14:18:06,Koffey Website,langsam,10.69,zu langsam: 10.7 s
+14:18:06,www.koffeyberlin.com,ok,9.76,
+14:18:06,Koffey Kasse,ok,9.23,
+14:19:06,ibravo-ai.de,ok,0.92,
+14:19:06,www.ibravo-ai.de,fehler,25.85,nicht erreichbar: The read operation timed out
+14:19:06,Kundenbereich,ok,0.54,
+14:19:06,Verwaltung D2D,ok,0.80,
+14:19:06,Ibravo-Datenbank,ok,0.43,
+14:19:06,Koffey Website,ok,3.25,
+14:19:06,www.koffeyberlin.com,ok,2.40,
+14:19:06,Koffey Kasse,ok,0.58,
+14:20:06,ibravo-ai.de,ok,1.76,
+14:20:06,www.ibravo-ai.de,ok,2.31,
+14:20:06,Kundenbereich,ok,1.46,
+14:20:06,Verwaltung D2D,ok,1.82,
+14:20:06,Ibravo-Datenbank,ok,4.35,
+14:20:06,Koffey Website,ok,1.60,
+14:20:06,www.koffeyberlin.com,ok,4.41,
+14:20:06,Koffey Kasse,ok,4.47,
+14:21:06,ibravo-ai.de,ok,0.88,
+14:21:06,www.ibravo-ai.de,ok,3.27,
+14:21:06,Kundenbereich,ok,0.62,
+14:21:06,Verwaltung D2D,ok,1.01,
+14:21:06,Ibravo-Datenbank,ok,0.68,
+14:21:06,Koffey Website,ok,0.54,
+14:21:06,www.koffeyberlin.com,ok,0.96,
+14:21:06,Koffey Kasse,ok,0.54,
+14:22:06,ibravo-ai.de,ok,3.52,
+14:22:06,www.ibravo-ai.de,ok,1.29,
+14:22:06,Kundenbereich,ok,0.62,
+14:22:06,Verwaltung D2D,ok,1.50,
+14:22:06,Ibravo-Datenbank,ok,0.52,
+14:22:06,Koffey Website,ok,0.59,
+14:22:06,www.koffeyberlin.com,ok,2.31,
+14:22:06,Koffey Kasse,ok,0.60,
+14:23:06,ibravo-ai.de,ok,1.31,
+14:23:06,www.ibravo-ai.de,ok,3.45,
+14:23:06,Kundenbereich,ok,0.54,
+14:23:06,Verwaltung D2D,ok,0.84,
+14:23:06,Ibravo-Datenbank,ok,0.44,
+14:23:06,Koffey Website,ok,0.50,
+14:23:06,www.koffeyberlin.com,ok,1.37,
+14:23:06,Koffey Kasse,ok,0.51,
+14:24:06,ibravo-ai.de,ok,0.78,
+14:24:06,www.ibravo-ai.de,ok,1.13,
+14:24:06,Kundenbereich,ok,0.53,
+14:24:06,Verwaltung D2D,ok,0.84,
+14:24:06,Ibravo-Datenbank,ok,0.40,
+14:24:06,Koffey Website,ok,0.75,
+14:24:06,www.koffeyberlin.com,ok,1.00,
+14:24:06,Koffey Kasse,ok,0.62,
+14:25:06,ibravo-ai.de,ok,0.90,
+14:25:06,www.ibravo-ai.de,ok,1.40,
+14:25:06,Kundenbereich,ok,0.65,
+14:25:06,Verwaltung D2D,ok,0.89,
+14:25:06,Ibravo-Datenbank,ok,0.54,
+14:25:06,Koffey Website,ok,2.18,
+14:25:06,www.koffeyberlin.com,ok,1.02,
+14:25:06,Koffey Kasse,ok,0.58,
+14:26:06,ibravo-ai.de,ok,0.80,
+14:26:06,www.ibravo-ai.de,ok,1.40,
+14:26:06,Kundenbereich,ok,0.55,
+14:26:06,Verwaltung D2D,ok,0.86,
+14:26:06,Ibravo-Datenbank,ok,0.42,
+14:26:06,Koffey Website,ok,0.75,
+14:26:06,www.koffeyberlin.com,ok,1.06,
+14:26:06,Koffey Kasse,ok,0.61,
+14:27:06,ibravo-ai.de,ok,1.75,
+14:27:06,www.ibravo-ai.de,ok,2.24,
+14:27:06,Kundenbereich,ok,1.44,
+14:27:06,Verwaltung D2D,ok,1.76,
+14:27:06,Ibravo-Datenbank,ok,1.86,
+14:27:06,Koffey Website,ok,1.52,
+14:27:06,www.koffeyberlin.com,ok,3.94,
+14:27:06,Koffey Kasse,ok,2.04,
+14:28:06,ibravo-ai.de,ok,0.79,
+14:28:06,www.ibravo-ai.de,ok,1.17,
+14:28:06,Kundenbereich,ok,0.52,
+14:28:06,Verwaltung D2D,ok,0.81,
+14:28:06,Ibravo-Datenbank,ok,4.54,
+14:28:06,Koffey Website,ok,0.54,
+14:28:06,www.koffeyberlin.com,ok,0.92,
+14:28:06,Koffey Kasse,ok,0.53,
+14:29:06,ibravo-ai.de,ok,0.88,
+14:29:06,www.ibravo-ai.de,ok,1.29,
+14:29:06,Kundenbereich,ok,0.59,
+14:29:06,Verwaltung D2D,ok,0.95,
+14:29:06,Ibravo-Datenbank,ok,0.53,
+14:29:06,Koffey Website,ok,0.57,
+14:29:06,www.koffeyberlin.com,ok,1.00,
+14:29:06,Koffey Kasse,ok,0.55,
