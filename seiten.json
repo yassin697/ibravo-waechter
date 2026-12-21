@@ -8,6 +8,8 @@
     {"name": "Ibravo-Datenbank", "url": "https://ibravo-ai.de/intern/api.php?a=stand", "enthaelt": "\"ok\":true"},
     {"name": "Koffey Website", "url": "https://koffeyberlin.com/", "status": 401, "enthaelt": "KOFFEY", "ipv6": false, "reparatur_ipv6": true, "hinweis": "Vorschau mit Passwort: 401 ist richtig, bis die Seite live geht"},
     {"name": "www.koffeyberlin.com", "url": "https://www.koffeyberlin.com/", "status": 401, "enthaelt": "KOFFEY", "ipv6": false, "reparatur_ipv6": true},
-    {"name": "Koffey Kasse", "url": "https://koffeyberlin.com/kasse/", "status": 401, "enthaelt": "KOFFEY"}
+    {"name": "Koffey Kasse", "url": "https://koffeyberlin.com/kasse/", "status": 401, "enthaelt": "KOFFEY"},
+    {"name": "Späti Website", "url": "https://spaeti-moeckernpark.de/", "status": 401, "enthaelt": "Möckernpark", "ipv6": false, "reparatur_ipv6": true, "hinweis": "Vorschau mit Passwort: 401 ist richtig, bis die Seite live geht"},
+    {"name": "www.spaeti-moeckernpark.de", "url": "https://www.spaeti-moeckernpark.de/", "status": 401, "enthaelt": "Möckernpark", "ipv6": false, "reparatur_ipv6": true}
   ]
 }
