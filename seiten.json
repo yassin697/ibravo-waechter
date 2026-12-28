@@ -53,7 +53,6 @@
       "status": 401,
       "enthaelt": "Möckernpark",
       "ipv6": false,
-      "reparatur_ipv6": true,
       "hinweis": "Vorschau mit Passwort: 401 ist richtig, bis die Seite live geht"
     },
     {
@@ -61,21 +60,13 @@
       "url": "https://www.spaeti-moeckernpark.de/",
       "status": 401,
       "enthaelt": "Möckernpark",
-      "ipv6": false,
-      "reparatur_ipv6": true
+      "ipv6": false
     },
     {
       "name": "Doreedos",
       "url": "https://doreedos-kutschi.de/",
       "enthaelt": "Steakhaus Doreedos",
       "hinweis": "eigener Server (217.154.119.201) seit 23.12.2026, live seit 26.12.2026"
-    },
-    {
-      "name": "Späti am Möckernpark",
-      "url": "https://spaeti-moeckernpark.de/",
-      "status": 401,
-      "enthaelt": "Späti am Möckernpark",
-      "hinweis": "Vorschau mit Passwort: 401 ist richtig, bis die Seite live geht"
     }
   ]
 }
