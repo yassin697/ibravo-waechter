@@ -7079,3 +7079,313 @@ zeit,seite,ergebnis,sekunden,hinweis
 19:19:14,Koffey Kasse,ok,0.51,
 19:19:14,Späti Website,ok,0.33,
 19:19:14,www.spaeti-moeckernpark.de,ok,0.77,
+19:20:14,ibravo-ai.de,ok,0.70,
+19:20:14,www.ibravo-ai.de,ok,1.15,
+19:20:14,Kundenbereich,ok,0.47,
+19:20:14,Verwaltung D2D,ok,0.74,
+19:20:14,Ibravo-Datenbank,ok,0.65,
+19:20:14,Koffey Website,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:20:14,www.koffeyberlin.com,fehler,0.31,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:20:14,Koffey Kasse,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:20:14,Späti Website,ok,0.45,
+19:20:14,www.spaeti-moeckernpark.de,ok,0.69,
+19:21:14,ibravo-ai.de,ok,0.67,
+19:21:14,www.ibravo-ai.de,ok,1.14,
+19:21:14,Kundenbereich,ok,0.45,
+19:21:14,Verwaltung D2D,ok,0.70,
+19:21:14,Ibravo-Datenbank,ok,0.55,
+19:21:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:21:14,www.koffeyberlin.com,fehler,0.24,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:21:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:21:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:21:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:22:14,ibravo-ai.de,ok,0.74,
+19:22:14,www.ibravo-ai.de,ok,1.12,
+19:22:14,Kundenbereich,ok,0.54,
+19:22:14,Verwaltung D2D,ok,0.77,
+19:22:14,Ibravo-Datenbank,ok,0.46,
+19:22:14,Koffey Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:22:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:22:14,Koffey Kasse,fehler,0.21,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:22:14,Späti Website,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:22:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:23:14,ibravo-ai.de,ok,0.63,
+19:23:14,www.ibravo-ai.de,ok,0.99,
+19:23:14,Kundenbereich,ok,0.45,
+19:23:14,Verwaltung D2D,ok,0.67,
+19:23:14,Ibravo-Datenbank,ok,0.34,
+19:23:14,Koffey Website,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:23:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:23:14,Koffey Kasse,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:23:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:23:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:24:14,ibravo-ai.de,ok,0.66,
+19:24:14,www.ibravo-ai.de,ok,1.13,
+19:24:14,Kundenbereich,ok,0.46,
+19:24:14,Verwaltung D2D,ok,0.69,
+19:24:14,Ibravo-Datenbank,ok,0.40,
+19:24:14,Koffey Website,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:24:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:24:14,Koffey Kasse,fehler,0.30,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:24:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:24:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:25:14,ibravo-ai.de,ok,0.68,
+19:25:14,www.ibravo-ai.de,ok,1.16,
+19:25:14,Kundenbereich,ok,0.51,
+19:25:14,Verwaltung D2D,ok,0.74,
+19:25:14,Ibravo-Datenbank,ok,0.41,
+19:25:14,Koffey Website,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:25:14,www.koffeyberlin.com,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:25:14,Koffey Kasse,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:25:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:25:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:26:14,ibravo-ai.de,ok,0.59,
+19:26:14,www.ibravo-ai.de,ok,1.15,
+19:26:14,Kundenbereich,ok,0.41,
+19:26:14,Verwaltung D2D,ok,0.62,
+19:26:14,Ibravo-Datenbank,ok,0.32,
+19:26:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:26:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:26:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:26:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:26:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:27:14,ibravo-ai.de,ok,0.71,
+19:27:14,www.ibravo-ai.de,ok,1.14,
+19:27:14,Kundenbereich,ok,0.52,
+19:27:14,Verwaltung D2D,ok,0.75,
+19:27:14,Ibravo-Datenbank,ok,0.42,
+19:27:14,Koffey Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:27:14,www.koffeyberlin.com,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:27:14,Koffey Kasse,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:27:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:27:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:28:14,ibravo-ai.de,ok,0.67,
+19:28:14,www.ibravo-ai.de,ok,1.13,
+19:28:14,Kundenbereich,ok,0.45,
+19:28:14,Verwaltung D2D,ok,0.70,
+19:28:14,Ibravo-Datenbank,ok,0.36,
+19:28:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:28:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:28:14,Koffey Kasse,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:28:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:28:14,www.spaeti-moeckernpark.de,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:29:14,ibravo-ai.de,ok,0.60,
+19:29:14,www.ibravo-ai.de,ok,1.10,
+19:29:14,Kundenbereich,ok,0.40,
+19:29:14,Verwaltung D2D,ok,0.64,
+19:29:14,Ibravo-Datenbank,ok,0.30,
+19:29:14,Koffey Website,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:29:14,www.koffeyberlin.com,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:29:14,Koffey Kasse,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:29:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:29:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:30:14,ibravo-ai.de,ok,0.70,
+19:30:14,www.ibravo-ai.de,ok,0.99,
+19:30:14,Kundenbereich,ok,0.50,
+19:30:14,Verwaltung D2D,ok,0.72,
+19:30:14,Ibravo-Datenbank,ok,0.41,
+19:30:14,Koffey Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:30:14,www.koffeyberlin.com,fehler,0.24,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:30:14,Koffey Kasse,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:30:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:30:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:31:14,ibravo-ai.de,ok,0.63,
+19:31:14,www.ibravo-ai.de,ok,1.01,
+19:31:14,Kundenbereich,ok,0.44,
+19:31:14,Verwaltung D2D,ok,0.67,
+19:31:14,Ibravo-Datenbank,ok,0.36,
+19:31:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:31:14,www.koffeyberlin.com,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:31:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:31:14,Späti Website,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:31:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:32:14,ibravo-ai.de,ok,0.64,
+19:32:14,www.ibravo-ai.de,ok,1.00,
+19:32:14,Kundenbereich,ok,0.44,
+19:32:14,Verwaltung D2D,ok,0.67,
+19:32:14,Ibravo-Datenbank,ok,0.36,
+19:32:14,Koffey Website,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:32:14,www.koffeyberlin.com,fehler,0.24,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:32:14,Koffey Kasse,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:32:14,Späti Website,fehler,0.21,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:32:14,www.spaeti-moeckernpark.de,fehler,0.21,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:33:14,ibravo-ai.de,ok,0.70,
+19:33:14,www.ibravo-ai.de,ok,1.00,
+19:33:14,Kundenbereich,ok,0.50,
+19:33:14,Verwaltung D2D,ok,0.72,
+19:33:14,Ibravo-Datenbank,ok,0.41,
+19:33:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:33:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:33:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:33:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:33:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:34:14,ibravo-ai.de,ok,0.71,
+19:34:14,www.ibravo-ai.de,ok,1.21,
+19:34:14,Kundenbereich,ok,0.52,
+19:34:14,Verwaltung D2D,ok,0.81,
+19:34:14,Ibravo-Datenbank,ok,0.44,
+19:34:14,Koffey Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:34:14,www.koffeyberlin.com,fehler,0.30,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:34:14,Koffey Kasse,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:34:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:34:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:35:14,ibravo-ai.de,ok,0.59,
+19:35:14,www.ibravo-ai.de,ok,1.04,
+19:35:14,Kundenbereich,ok,0.40,
+19:35:14,Verwaltung D2D,ok,0.64,
+19:35:14,Ibravo-Datenbank,ok,0.32,
+19:35:14,Koffey Website,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:35:14,www.koffeyberlin.com,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:35:14,Koffey Kasse,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:35:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:35:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:36:14,ibravo-ai.de,ok,0.62,
+19:36:14,www.ibravo-ai.de,ok,1.02,
+19:36:14,Kundenbereich,ok,0.42,
+19:36:14,Verwaltung D2D,ok,0.65,
+19:36:14,Ibravo-Datenbank,ok,0.35,
+19:36:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:36:14,www.koffeyberlin.com,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:36:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:36:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:36:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:37:14,ibravo-ai.de,ok,0.64,
+19:37:14,www.ibravo-ai.de,ok,1.04,
+19:37:14,Kundenbereich,ok,0.42,
+19:37:14,Verwaltung D2D,ok,0.65,
+19:37:14,Ibravo-Datenbank,ok,0.34,
+19:37:14,Koffey Website,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:37:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:37:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:37:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:37:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:38:14,ibravo-ai.de,ok,0.73,
+19:38:14,www.ibravo-ai.de,ok,1.10,
+19:38:14,Kundenbereich,ok,0.52,
+19:38:14,Verwaltung D2D,ok,0.76,
+19:38:14,Ibravo-Datenbank,ok,0.44,
+19:38:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:38:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:38:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:38:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:38:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:39:14,ibravo-ai.de,ok,0.63,
+19:39:14,www.ibravo-ai.de,ok,1.14,
+19:39:14,Kundenbereich,ok,0.43,
+19:39:14,Verwaltung D2D,ok,0.66,
+19:39:14,Ibravo-Datenbank,ok,0.34,
+19:39:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:39:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:39:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:39:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:39:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:40:14,ibravo-ai.de,ok,0.71,
+19:40:14,www.ibravo-ai.de,ok,1.16,
+19:40:14,Kundenbereich,ok,0.51,
+19:40:14,Verwaltung D2D,ok,0.73,
+19:40:14,Ibravo-Datenbank,ok,0.42,
+19:40:14,Koffey Website,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:40:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:40:14,Koffey Kasse,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:40:14,Späti Website,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:40:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:41:14,ibravo-ai.de,ok,0.64,
+19:41:14,www.ibravo-ai.de,ok,1.18,
+19:41:14,Kundenbereich,ok,0.45,
+19:41:14,Verwaltung D2D,ok,0.65,
+19:41:14,Ibravo-Datenbank,ok,0.35,
+19:41:14,Koffey Website,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:41:14,www.koffeyberlin.com,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:41:14,Koffey Kasse,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:41:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:41:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:42:14,ibravo-ai.de,ok,0.64,
+19:42:14,www.ibravo-ai.de,ok,1.13,
+19:42:14,Kundenbereich,ok,0.44,
+19:42:14,Verwaltung D2D,ok,0.68,
+19:42:14,Ibravo-Datenbank,ok,0.38,
+19:42:14,Koffey Website,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:42:14,www.koffeyberlin.com,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:42:14,Koffey Kasse,fehler,0.28,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:42:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:42:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:43:14,ibravo-ai.de,ok,0.74,
+19:43:14,www.ibravo-ai.de,ok,1.15,
+19:43:14,Kundenbereich,ok,0.57,
+19:43:14,Verwaltung D2D,ok,0.78,
+19:43:14,Ibravo-Datenbank,ok,0.46,
+19:43:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:43:14,www.koffeyberlin.com,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:43:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:43:14,Späti Website,fehler,0.21,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:43:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:44:14,ibravo-ai.de,ok,0.63,
+19:44:14,www.ibravo-ai.de,ok,1.18,
+19:44:14,Kundenbereich,ok,0.44,
+19:44:14,Verwaltung D2D,ok,0.66,
+19:44:14,Ibravo-Datenbank,ok,0.34,
+19:44:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:44:14,www.koffeyberlin.com,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:44:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:44:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:44:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:45:14,ibravo-ai.de,ok,0.60,
+19:45:14,www.ibravo-ai.de,ok,1.06,
+19:45:14,Kundenbereich,ok,0.42,
+19:45:14,Verwaltung D2D,ok,0.65,
+19:45:14,Ibravo-Datenbank,ok,0.32,
+19:45:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:45:14,www.koffeyberlin.com,fehler,0.27,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:45:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:45:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:45:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:46:14,ibravo-ai.de,ok,0.72,
+19:46:14,www.ibravo-ai.de,ok,1.09,
+19:46:14,Kundenbereich,ok,0.53,
+19:46:14,Verwaltung D2D,ok,0.75,
+19:46:14,Ibravo-Datenbank,ok,0.43,
+19:46:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:46:14,www.koffeyberlin.com,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:46:14,Koffey Kasse,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:46:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:46:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:47:14,ibravo-ai.de,ok,0.66,
+19:47:14,www.ibravo-ai.de,ok,1.04,
+19:47:14,Kundenbereich,ok,0.46,
+19:47:14,Verwaltung D2D,ok,0.69,
+19:47:14,Ibravo-Datenbank,ok,0.38,
+19:47:14,Koffey Website,fehler,0.29,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:47:14,www.koffeyberlin.com,fehler,0.24,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:47:14,Koffey Kasse,fehler,0.30,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:47:14,Späti Website,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:47:14,www.spaeti-moeckernpark.de,fehler,0.20,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:48:14,ibravo-ai.de,ok,0.72,
+19:48:14,www.ibravo-ai.de,ok,1.00,
+19:48:14,Kundenbereich,ok,0.52,
+19:48:14,Verwaltung D2D,ok,0.74,
+19:48:14,Ibravo-Datenbank,ok,0.42,
+19:48:14,Koffey Website,fehler,0.26,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:48:14,www.koffeyberlin.com,fehler,0.23,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:48:14,Koffey Kasse,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:48:14,Späti Website,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:48:14,www.spaeti-moeckernpark.de,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:49:14,ibravo-ai.de,ok,0.64,
+19:49:14,www.ibravo-ai.de,ok,1.09,
+19:49:14,Kundenbereich,ok,0.44,
+19:49:14,Verwaltung D2D,ok,0.66,
+19:49:14,Ibravo-Datenbank,ok,0.35,
+19:49:14,Koffey Website,ok,0.50,
+19:49:14,www.koffeyberlin.com,fehler,0.25,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:49:14,Koffey Kasse,ok,0.50,
+19:49:14,Späti Website,ok,0.35,
+19:49:14,www.spaeti-moeckernpark.de,fehler,0.19,nicht erreichbar: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1081)>
+19:50:14,ibravo-ai.de,ok,0.61,
+19:50:14,www.ibravo-ai.de,ok,1.02,
+19:50:14,Kundenbereich,ok,0.40,
+19:50:14,Verwaltung D2D,ok,0.63,
+19:50:14,Ibravo-Datenbank,ok,0.32,
+19:50:14,Koffey Website,ok,0.48,
+19:50:14,www.koffeyberlin.com,ok,0.80,
+19:50:14,Koffey Kasse,ok,0.48,
+19:50:14,Späti Website,ok,0.45,
+19:50:14,www.spaeti-moeckernpark.de,ok,0.73,
