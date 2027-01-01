@@ -3,6 +3,7 @@
   "seiten": [
     {
       "name": "ibravo-ai.de",
+      "gruppe": "Ibravo",
       "url": "https://ibravo-ai.de/",
       "enthaelt": "Ibravo",
       "ipv6": false,
@@ -10,6 +11,7 @@
     },
     {
       "name": "www.ibravo-ai.de",
+      "gruppe": "Ibravo",
       "url": "https://www.ibravo-ai.de/",
       "enthaelt": "Ibravo",
       "ipv6": false,
@@ -17,16 +19,19 @@
     },
     {
       "name": "Kundenbereich",
+      "gruppe": "Ibravo",
       "url": "https://ibravo-ai.de/kundenbereich.html",
       "enthaelt": "Kundenbereich"
     },
     {
       "name": "Ibravo-Datenbank",
+      "gruppe": "Ibravo",
       "url": "https://ibravo-ai.de/intern/api.php?a=stand",
       "enthaelt": "\"ok\":true"
     },
     {
       "name": "Koffey Website",
+      "gruppe": "Koffey",
       "url": "https://koffeyberlin.com/",
       "status": 401,
       "enthaelt": "KOFFEY",
@@ -35,6 +40,7 @@
     },
     {
       "name": "www.koffeyberlin.com",
+      "gruppe": "Koffey",
       "url": "https://www.koffeyberlin.com/",
       "status": 401,
       "enthaelt": "KOFFEY",
@@ -42,6 +48,7 @@
     },
     {
       "name": "Koffey Kasse",
+      "gruppe": "Koffey",
       "url": "https://koffeyberlin.com/kasse/",
       "status": 401,
       "enthaelt": "KOFFEY",
@@ -49,6 +56,7 @@
     },
     {
       "name": "Späti Website",
+      "gruppe": "Späti am Möckernpark",
       "url": "https://spaeti-moeckernpark.de/",
       "status": 401,
       "enthaelt": "Möckernpark",
@@ -57,6 +65,7 @@
     },
     {
       "name": "www.spaeti-moeckernpark.de",
+      "gruppe": "Späti am Möckernpark",
       "url": "https://www.spaeti-moeckernpark.de/",
       "status": 401,
       "enthaelt": "Möckernpark",
@@ -64,6 +73,7 @@
     },
     {
       "name": "Doreedos",
+      "gruppe": "Doreedos",
       "url": "https://doreedos-kutschi.de/",
       "enthaelt": "Steakhaus Doreedos",
       "hinweis": "eigener Server (217.154.119.201) seit 23.12.2026, live seit 26.12.2026"

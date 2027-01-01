@@ -2,17 +2,17 @@
 
 Läuft als GitHub Action. GitHub startet geplante Läufe nur unregelmäßig (oft nur stündlich),
 darum bleibt jeder Lauf mehrere Stunden aktiv und prüft in einer Schleife jede Minute.
-Der nächste Lauf wartet in der Warteschlange und übernimmt direkt danach.
+Am Ende startet jeder Lauf selbst den nächsten (waechter.yml), der Zeitplan ist nur noch das Sicherheitsnetz.
 
 - Je Prüfung: HTTP-Status, erwarteter Text, Ladezeit. Einmal je Lauf: SSL-Zertifikat, DNS (AAAA ohne Freigabe).
 - Alarm erst, wenn eine Seite STOERUNG_MINUTEN Prüfungen in Folge gestört ist (keine Fehlalarme bei einzelnen Hängern).
 - Entwarnung, wenn sie ENTWARNUNG_PRUEFUNGEN Prüfungen in Folge wieder in Ordnung ist, mit der echten Dauer.
 - Jede Messung landet in messwerte/JJJJ-MM-TT.csv (wird alle 30 Minuten ins Repo geschrieben).
-- Einmal am Tag (ab 21 Uhr) eine Tagesübersicht als leise Push-Nachricht.
+- Einmal am Tag (ab 21 Uhr) ein kurzer Abendbericht je Website (online, Tempo, Links der Startseite).
 - Meldungen: GitHub-Issue (Label ausfall) und Push über ntfy (Geheimnis NTFY_THEMA).
 - Bekannte Fehler: Reparaturen in reparaturen.py (nur mit Freigabe in seiten.json).
 """
-import concurrent.futures, csv, datetime, json, os, socket, ssl, subprocess, sys, time
+import concurrent.futures, csv, datetime, html.parser, json, os, socket, ssl, subprocess, sys, time
 import urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
@@ -97,18 +97,25 @@ def pruefe_einmalig(seite):
 
 # ---------- Meldungen ----------
 
-def melde_ntfy(titel, text, prio='high'):
+def melde_ntfy(titel, text, prio='high', tags=None):
+    """Push aufs Handy. Gibt True zurück, wenn ntfy die Nachricht angenommen hat (3 Versuche)."""
     thema = os.environ.get('NTFY_THEMA')
     if not thema:
         print('(kein NTFY_THEMA)', titel)
-        return
-    tags = {'high': 'rotating_light', 'default': 'white_check_mark', 'low': 'bar_chart'}.get(prio, '')
-    req = urllib.request.Request('https://ntfy.sh/' + thema, data=text.encode('utf-8'),
-                                 headers={'Title': titel.encode('utf-8'), 'Priority': prio, 'Tags': tags})
-    try:
-        urllib.request.urlopen(req, timeout=15)
-    except Exception as e:
-        print('ntfy fehlgeschlagen:', e)
+        return False
+    if tags is None:
+        tags = {'high': 'rotating_light', 'default': 'white_check_mark'}.get(prio, '')
+    for versuch in range(3):
+        req = urllib.request.Request('https://ntfy.sh/' + thema, data=text.encode('utf-8'),
+                                     headers={'Title': titel.encode('utf-8'), 'Priority': prio, 'Tags': tags})
+        try:
+            urllib.request.urlopen(req, timeout=15)
+            return True
+        except Exception as e:
+            print('ntfy fehlgeschlagen:', type(e).__name__, getattr(e, 'code', ''))
+            if versuch < 2:
+                time.sleep(5)
+    return False
 
 
 def github(methode, pfad, daten=None):
@@ -167,28 +174,149 @@ def speichern(nachricht):
         print('Speichern fehlgeschlagen:', e)
 
 
-def tagesbericht(t):
+# ---------- Abendbericht ----------
+
+class _Links(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if v and ((tag == 'a' and k == 'href') or (tag in ('img', 'script') and k == 'src')):
+                self.links.append(v)
+
+
+def _status(url):
+    """HTTP-Status einer Adresse, 0 = nicht erreichbar. Ein zweiter Versuch gegen einzelne Hänger."""
+    code = 0
+    for versuch in range(2):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+        except Exception:
+            code = 0
+        if versuch == 0:
+            time.sleep(2)
+    return code
+
+
+def pruefe_links(url):
+    """Alle Links und Bilder der Startseite, nur eigene Domain. Gibt (geprüft, defekte Pfade) zurück, None = nicht prüfbar."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as r:
+            inhalt = r.read(2000000).decode('utf-8', 'replace')
+    except Exception:
+        return None
+    p = _Links()
+    p.feed(inhalt)
+    host = urllib.parse.urlparse(url).hostname
+    ziele = []
+    for l in p.links:
+        try:
+            voll = urllib.parse.urldefrag(urllib.parse.urljoin(url, l.strip()))[0]
+            u = urllib.parse.urlparse(voll)
+        except ValueError:
+            continue
+        if u.scheme not in ('http', 'https') or u.hostname != host or any(w in voll.lower() for w in ('logout', 'abmelden')):
+            continue
+        voll = urllib.parse.quote(voll, safe=":/?&=%#+,;@!$'()*~[]")
+        if voll not in ziele:
+            ziele.append(voll)
+    ziele = ziele[:80]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        codes = list(pool.map(_status, ziele))
+    # 401/403 = geschützter Bereich, kein toter Link
+    defekt = [urllib.parse.urlparse(z).path for z, c in zip(ziele, codes) if c == 0 or (c >= 400 and c not in (401, 403))]
+    return len(ziele), defekt
+
+
+def _laengste_stoerung(zeilen):
+    """Meiste gestörte Prüfungen in Folge (entspricht etwa Minuten)."""
+    lang = jetzt_lang = 0
+    for z in zeilen:
+        jetzt_lang = jetzt_lang + 1 if z['ergebnis'] == 'fehler' else 0
+        lang = max(lang, jetzt_lang)
+    return lang
+
+
+def _pausen(zeilen):
+    """Minuten, in denen der Wächter selbst nicht geprüft hat."""
+    m = [int(z['zeit'][:2]) * 60 + int(z['zeit'][3:5]) for z in zeilen]
+    return sum(b - a for a, b in zip(m, m[1:]) if b - a > 5)
+
+
+def baue_bericht(t, seiten, linkpruefung=pruefe_links):
+    """Kurzer Abendbericht: je Website zwei Zeilen. Gibt (titel, text) zurück oder None ohne Messwerte."""
+    datei = os.path.join(MESS, t.strftime('%Y-%m-%d') + '.csv')
+    if not os.path.exists(datei):
+        return None
+    je = {}
+    with open(datei, encoding='utf-8') as f:
+        for z in csv.DictReader(f):
+            je.setdefault(z['seite'], []).append(z)
+    gruppen = {}
+    for s in seiten:
+        if s['name'] in je:
+            gruppen.setdefault(s.get('gruppe', s['name']), []).append(s)
+    if not gruppen:
+        return None
+    bloecke, probleme, pause = [], 0, 0
+    for gruppe, teile in gruppen.items():
+        haupt = teile[0]
+        zs = sorted(float(z['sekunden']) for z in je[haupt['name']])
+        median = zs[len(zs) // 2]
+        vorschau = haupt.get('status', 200) != 200
+        infos, punkt = [], '🟢'
+        stoerung = max(_laengste_stoerung(je[s['name']]) for s in teile)
+        gestoert = [s['name'] for s in teile if je[s['name']][-1]['ergebnis'] == 'fehler']
+        if gestoert:
+            punkt = '🔴'
+            infos.append('gerade gestört')
+        elif stoerung >= STOERUNG_MINUTEN:
+            punkt = '🟠'
+            infos.append('war ca. %d Min. gestört, läuft wieder' % stoerung)
+        else:
+            infos.append('Vorschau online' if vorschau else 'Online')
+        infos.append('schnell' if median < 1.5 else 'Tempo in Ordnung' if median < 3 else 'langsam (%s s)' % ('%.1f' % median).replace('.', ','))
+        if median >= 3 and punkt == '🟢':
+            punkt = '🟠'
+        if not vorschau and not gestoert:
+            erg = linkpruefung(haupt['url'])
+            if erg is None:
+                infos.append('Links nicht geprüft')
+            elif erg[1]:
+                infos.append('%d Link%s defekt: %s' % (len(erg[1]), '' if len(erg[1]) == 1 else 's', ', '.join(erg[1][:3])))
+                if punkt == '🟢':
+                    punkt = '🟠'
+            elif erg[0]:
+                infos.append('alle Links ok')
+        probleme += punkt != '🟢'
+        pause = max(pause, _pausen(je[haupt['name']]))
+        bloecke.append('%s %s\n%s\n%s' % (punkt, gruppe, urllib.parse.urlparse(haupt['url']).hostname, ' · '.join(infos)))
+    if probleme:
+        titel = '⚠️ %d von %d Websites prüfen' % (probleme, len(gruppen))
+    else:
+        titel = '✅ Alles läuft prima'
+    fuss = 'Abendbericht %s' % t.strftime('%d.%m.')
+    if pause >= 30:
+        fuss += ' · Wächter pausierte heute %d Min.' % pause
+    return titel, '\n\n'.join(bloecke) + '\n\n' + fuss
+
+
+def tagesbericht(t, seiten):
     tag = t.strftime('%Y-%m-%d')
     merker = os.path.join(MESS, 'berichte.txt')
     schon = open(merker, encoding='utf-8').read().split() if os.path.exists(merker) else []
-    datei = os.path.join(MESS, tag + '.csv')
-    if t.hour < BERICHT_AB_STUNDE or tag in schon or not os.path.exists(datei):
+    if t.hour < BERICHT_AB_STUNDE or tag in schon:
         return
-    je = {}
-    for z in csv.DictReader(open(datei, encoding='utf-8')):
-        d = je.setdefault(z['seite'], {'n': 0, 'ok': 0, 'langsam': 0, 'fehler': 0, 'zeiten': []})
-        d['n'] += 1
-        d[z['ergebnis']] += 1
-        d['zeiten'].append(float(z['sekunden']))
-    zeilen = []
-    for name, d in je.items():
-        zs = sorted(d['zeiten'])
-        median = zs[len(zs) // 2]
-        zeilen.append('%s: %d Prüfungen, %.1f %% ok, %d langsam, %d Fehler, meist %.1f s, max %.0f s'
-                      % (name, d['n'], 100.0 * d['ok'] / d['n'], d['langsam'], d['fehler'], median, zs[-1]))
-    melde_ntfy('📊 Wächter-Tagesbericht ' + t.strftime('%d.%m.'), '\n'.join(zeilen), prio='low')
-    with open(merker, 'a', encoding='utf-8') as f:
-        f.write(tag + '\n')
+    bericht = baue_bericht(t, seiten)
+    # Erst abhaken, wenn die Nachricht wirklich angenommen wurde – sonst beim nächsten Speichern neu versuchen
+    if bericht and melde_ntfy(bericht[0], bericht[1], prio='default', tags=''):
+        with open(merker, 'a', encoding='utf-8') as f:
+            f.write(tag + '\n')
 
 
 # ---------- Ablauf ----------
@@ -201,7 +329,14 @@ def main():
         reparaturen = None
 
     if os.environ.get('WAECHTER_PROBE') == 'ja':
-        melde_ntfy('🔔 Probe-Alarm', 'Der Wächter funktioniert. Zeit: ' + uhr(jetzt()), prio='default')
+        ok = melde_ntfy('🔔 Probe-Alarm', 'Der Wächter funktioniert. Zeit: ' + uhr(jetzt()), prio='default', tags='')
+        bericht = baue_bericht(jetzt(), seiten)
+        if bericht:
+            ok = melde_ntfy(bericht[0], bericht[1], prio='default', tags='') and ok
+        print('Probe gesendet' if ok else 'Probe fehlgeschlagen')
+        if not ok:
+            sys.exit(1)
+        return
 
     offen = offene_issues()
     # Zustand je Seite: Folge gestörter/guter Prüfungen und Beginn der Störung
@@ -276,14 +411,14 @@ def main():
                                        'alle ok' if not schlecht else 'gestört: ' + ', '.join(schlecht)), flush=True)
 
             if time.time() - zuletzt_gespeichert > SPEICHERN_ALLE_MIN * 60:
-                tagesbericht(jetzt())
+                tagesbericht(jetzt(), seiten)
                 speichern('Messwerte ' + uhr(jetzt()))
                 zuletzt_gespeichert = time.time()
             if time.time() + TAKT_SEK > ende:
                 break
             time.sleep(max(0, TAKT_SEK - (time.time() - start)))
 
-    tagesbericht(jetzt())
+    tagesbericht(jetzt(), seiten)
     speichern('Messwerte ' + uhr(jetzt()))
     print('Fertig nach %d Runden.' % runde)
 
